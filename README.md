@@ -2,7 +2,7 @@
 
 # Pendeteksi Atribut Seragam Studio
 
-**A browser-based YOLO26 development starter — build, test, and share computer-vision projects.**
+**A browser-based Uniform Attribute Detector development starter — build, test, and share computer-vision projects.**
 
 
 <p>

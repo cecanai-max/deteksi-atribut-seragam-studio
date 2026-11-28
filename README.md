@@ -1,6 +1,6 @@
 <div align="center">
 
-# YOLO26 Studio
+# Pendeteksi Atribut Seragam Studio
 
 **A browser-based YOLO26 development starter — build, test, and share computer-vision projects.**
 

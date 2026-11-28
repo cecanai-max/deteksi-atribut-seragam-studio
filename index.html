@@ -52,10 +52,10 @@
       <section class="status-strip" aria-live="polite">
         <div class="status-main">
           <span class="status-indicator" id="status-indicator"></span>
-          <div><span class="status-caption">SYSTEM STATUS</span><strong id="status-text">Waiting for model initialization</strong></div>
+          <div><span class="status-caption">SYSTEM STATUS</span><strong id="status-text">Loading model…</strong>
         </div>
         <div class="status-right">
-          <span class="status-pill" id="model-state">MODEL NOT LOADED</span>
+          <span class="status-pill" id="model-state">LOADING MODEL</span>
           <span class="status-pill subtle" id="device-state">DEVICE —</span>
         </div>
       </section>
@@ -82,7 +82,7 @@
                   <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m14 10 3-4h14l3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 </div>
                 <strong>Preview is ready when you are</strong>
-                <span>Load a model, then start your camera or choose an image.</span>
+                <span>Start your camera or choose an image to begin.</span>
               </div>
               <div class="preview-corner top-left"></div><div class="preview-corner top-right"></div>
               <div class="preview-corner bottom-left"></div><div class="preview-corner bottom-right"></div>
@@ -116,7 +116,7 @@
               <div class="path-field"><span class="path-prefix">./</span><input id="model-path" type="text" value="models/best.onnx" spellcheck="false" autocomplete="off"></div>
               <p class="field-note">Place your ONNX file in the <code>models/</code> folder, or select a local file below. <a class="inline-link" href="https://huggingface.co/prithivMLmods/YOLO26-ONNX/resolve/main/yolo26n/yolo26n.onnx" target="_blank" rel="noreferrer">Get YOLO26n ONNX ↗</a></p>
             </div>
-            <div class="field-group">
+          <div class="field-group" hidden>
               <label for="model-file">Use a different model <span class="optional-label">OPTIONAL</span></label>
               <label class="file-drop" for="model-file">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -124,7 +124,7 @@
                 <input id="model-file" type="file" accept=".onnx,application/onnx">
               </label>
             </div>
-            <button class="button button-primary button-full" id="load-model" type="button">
+            <button class="button button-primary button-full" id="load-model" type="button" hidden>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Load model
             </button>
             <div class="divider"></div>

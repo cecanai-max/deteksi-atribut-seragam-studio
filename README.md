@@ -1,6 +1,6 @@
 <div align="center">
 
-# Pendeteksi Atribut Seragam Studio
+# Uniform Attribute Detector Studio
 
 **A browser-based Uniform Attribute Detector development starter — build, test, and share computer-vision projects.**
 

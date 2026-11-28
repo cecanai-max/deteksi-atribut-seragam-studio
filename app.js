@@ -403,3 +403,6 @@ elements.confidence.value = String(CONFIG.defaultConfidence);
 elements.confidenceValue.value = CONFIG.defaultConfidence.toFixed(2);
 elements.confidenceValue.textContent = CONFIG.defaultConfidence.toFixed(2);
 clearDetections();
+
+// Auto-load model saat halaman dibuka
+loadModel();

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎽 Pendeteksi Atribut Seragam Sekolah
+# 🥼 Pendeteksi Atribut Seragam Sekolah
 
 **Aplikasi web berbasis computer vision untuk mendeteksi atribut seragam sekolah: atribut (bet), dasi, dan ikat pinggang.**
 
@@ -201,7 +201,7 @@ Kecepatan di Colab (Tesla T4): 0,2 ms preprocess, 17,7 ms inferensi, 1,0 ms post
 ### Analisis
 
 - **Dasi** paling baik dideteksi (mAP50 0,903; precision dan recall di atas 0,83).
-- **Atribut** paling lemah (mAP50 0,543; recall 0,530), artinya banyak atribut yang belum terdeteksi. Kemungkinan penyebabnya: objek kecil dan bentuknya beragam, serta pelatihan baru 25 epoch. *(Ini dugaan; ujilah dengan menambah data/epoch.)*
+- **Atribut** paling lemah (mAP50 0,543; recall 0,530), artinya banyak atribut yang belum terdeteksi. Kemungkinan penyebabnya: objek kecil dan bentuknya beragam, serta pelatihan baru 25 epoch. 
 - **Ikat pinggang** berada di tengah (mAP50 0,702) dan jumlah instance-nya paling sedikit di set validasi (86).
 - Jumlah instance antar kelas cukup berdekatan tetapi tidak sama persis (164 / 110 / 86).
 
@@ -254,10 +254,10 @@ python -m http.server 8000
 6. Buka URL yang muncul, biasanya:
 
 ```text
-https://<cecanai-max>.github.io/<deteksi-atribut-seragam-studio>/
+https://cecanai-max.github.io/deteksi-atribut-seragam-studio/
 ```
 
-🔗 **Demo:** `https://<username-kamu>.github.io/<nama-repository>/` *(ganti dengan link kamu)*
+🔗 **Demo:** `https://cecanai-max.github.io/deteksi-atribut-seragam-studio/` 
 
 ---
 
@@ -267,7 +267,7 @@ Pengaturan utama ada di bagian atas `app.js`:
 
 ```js
 const CONFIG = Object.freeze({
-  defaultModelPath: "models/seragam.onnx",
+  defaultModelPath: "models/best.onnx",
   defaultConfidence: 0.25,
   annotation: {
     lineWidth: 3,

@@ -1,4 +1,5 @@
 import { YOLO, annotate } from "@ultralytics/yolo";
+import { createAttributeChecker } from "./attribute-checker.js";
 
 /**
  * YOLO26 browser inference template
@@ -16,6 +17,8 @@ const CONFIG = Object.freeze({
     keypoints: true,
   },
 });
+
+const checker = createAttributeChecker();
 
 const elements = {
   video: document.querySelector("#webcam"),
@@ -116,6 +119,8 @@ function updateDetections(results, frameTime = null) {
   const classification = results?.probs;
   const count = boxes.length || (classification?.name ? 1 : 0);
 
+  checker.updateFromDetections(boxes, { immediate: frameTime === null });
+  
   elements.detectionCount.textContent = String(count);
   elements.detectionBadge.textContent = String(count);
 
@@ -241,6 +246,8 @@ function stopCamera({ keepPreview = false } = {}) {
   elements.video.srcObject = null;
   elements.stopCamera.disabled = true;
   elements.startCamera.disabled = !state.model;
+
+checker.reset();
 
   if (!keepPreview && state.activeSource === "camera") {
     showSource(null);

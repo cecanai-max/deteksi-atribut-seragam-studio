@@ -49,7 +49,7 @@ Inferensi di aplikasi web berjalan **langsung di browser** pengguna. Gambar dan 
 
 **Contoh hasil uji deteksi (webcam di Google Colab):**
 
-![Hasil uji webcam 1](docs/uji-webcam-1.png)
+![Hasil uji webcam 1](Cuplikan layar 2026-11-30 144318.png)
 
 ---
 

@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <!-- BARU: gaya untuk banner peringatan atribut (dimuat setelah style.css) -->
+  <link rel="stylesheet" href="./alert.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M13 18h38v28H13z' fill='none' stroke='%237ee7c2' stroke-width='4'/%3E%3Cpath d='M22 28h20M22 36h12' stroke='%237ee7c2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <script type="importmap">
     {
@@ -39,7 +41,8 @@
       <section class="intro-row">
         <div>
           <p class="eyebrow">COMPUTER VISION / PLAYGROUND</p>
-          <h1>Pendeteksi <span>Atribut Seragam</span></h1>.
+          <!-- DIPERBAIKI: titik di luar </h1> dihapus -->
+          <h1>Pendeteksi <span>Atribut Seragam</span></h1>
           <p class="intro-copy">A lightweight, responsive workspace for testing YOLO26 models directly in your browser. No inference server required.</p>
         </div>
         <div class="intro-meta">
@@ -52,7 +55,8 @@
       <section class="status-strip" aria-live="polite">
         <div class="status-main">
           <span class="status-indicator" id="status-indicator"></span>
-          <div><span class="status-caption">SYSTEM STATUS</span><strong id="status-text">Loading model…</strong>
+          <!-- DIPERBAIKI: </div> penutup yang hilang ditambahkan -->
+          <div><span class="status-caption">SYSTEM STATUS</span><strong id="status-text">Loading model…</strong></div>
         </div>
         <div class="status-right">
           <span class="status-pill" id="model-state">LOADING MODEL</span>
@@ -62,6 +66,24 @@
 
       <section class="workspace-grid">
         <div class="main-column">
+
+          <!-- BARU: banner pemeriksaan kelengkapan atribut -->
+          <section class="attr-banner" id="attr-banner" data-state="idle" role="alert" aria-live="assertive">
+            <div class="attr-banner-main">
+              <span class="attr-banner-icon" id="attr-banner-icon" aria-hidden="true">👀</span>
+              <div>
+                <span class="status-caption">PEMERIKSAAN ATRIBUT</span>
+                <strong id="attr-banner-title">Menunggu deteksi…</strong>
+                <p id="attr-banner-text">Arahkan kamera ke siswa atau pilih gambar untuk mulai memeriksa.</p>
+              </div>
+            </div>
+            <ul class="attr-chips" id="attr-chips" aria-label="Status tiap atribut">
+              <li class="attr-chip" data-class="atribut" data-ok="unknown">Bet / atribut</li>
+              <li class="attr-chip" data-class="dasi" data-ok="unknown">Dasi</li>
+              <li class="attr-chip" data-class="ikat pinggang" data-ok="unknown">Ikat pinggang</li>
+            </ul>
+          </section>
+
           <section class="panel viewer-panel">
             <div class="panel-heading viewer-heading">
               <div><p class="eyebrow">01 / LIVE WORKSPACE</p><h2>Inference preview</h2></div>
@@ -138,6 +160,17 @@
               <label for="camera-facing">Camera source</label>
               <select id="camera-facing" class="select-field"><option value="environment">Back camera (mobile)</option><option value="user">Front camera</option></select>
             </div>
+
+            <!-- BARU: kontrol suara peringatan -->
+            <div class="field-group sound-group">
+              <label class="switch-row" for="sound-toggle">
+                <input id="sound-toggle" type="checkbox" checked>
+                <span>Suara peringatan</span>
+              </label>
+              <button class="button button-secondary button-full" id="sound-test" type="button">🔊 Tes suara</button>
+              <p class="field-note">Klik "Tes suara" sekali jika suara tidak keluar saat peringatan muncul.</p>
+            </div>
+
             <div class="divider"></div>
             <div class="panel-heading compact-heading"><div><p class="eyebrow">04 / IMAGE TEST</p><h2>Test an image</h2></div><span class="step-number">03</span></div>
             <p class="field-note image-note">Run a single image through the currently loaded model and inspect its predictions.</p>

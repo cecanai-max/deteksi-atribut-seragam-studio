@@ -239,7 +239,7 @@ Akses kamera memerlukan konteks aman, yaitu **`localhost`** atau **HTTPS**. Memb
 
 ```bash
 git clone https://github.com/cecanai-max/deteksi-atribut-seragam-studio.git
-cd <deteksi-atribut-seragam-studio>
+cd deteksi-atribut-seragam-studio
 python -m http.server 8000
 ```
 
